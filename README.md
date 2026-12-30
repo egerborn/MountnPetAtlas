@@ -2,9 +2,9 @@
 
 <div align="center">
 
-**Project Ebonhold · World of Warcraft 3.3.5a · v1.2.0**
+**Project Ebonhold · World of Warcraft 3.3.5a · v1.2.1**
 
-**[Download MountnPetAtlas-1.2.0.zip](https://github.com/egerborn/MountnPetAtlas/releases/download/v1.2.0/MountnPetAtlas-1.2.0.zip)** · [Release notes](https://github.com/egerborn/MountnPetAtlas/releases/tag/v1.2.0) · [Report a problem](https://github.com/egerborn/MountnPetAtlas/issues/new)
+**[Download MountnPetAtlas-1.2.1.zip](https://github.com/egerborn/MountnPetAtlas/releases/download/v1.2.1/MountnPetAtlas-1.2.1.zip)** · [Release notes](https://github.com/egerborn/MountnPetAtlas/releases/tag/v1.2.1) · [Report a problem](https://github.com/egerborn/MountnPetAtlas/issues/new)
 
 </div>
 
@@ -12,7 +12,7 @@
 
 ## Install
 
-1. Close WoW and download **[MountnPetAtlas-1.2.0.zip](https://github.com/egerborn/MountnPetAtlas/releases/download/v1.2.0/MountnPetAtlas-1.2.0.zip)**.
+1. Close WoW and download **[MountnPetAtlas-1.2.1.zip](https://github.com/egerborn/MountnPetAtlas/releases/download/v1.2.1/MountnPetAtlas-1.2.1.zip)**.
 2. Extract the **MountnPetAtlas** folder into `Interface\AddOns`. Check that `Interface\AddOns\MountnPetAtlas\MountnPetAtlas.toc` exists.
 3. Start the game and click the raptor icon on the minimap or type `/mpa`. TomTom is optional.
 
