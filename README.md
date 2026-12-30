@@ -1,10 +1,20 @@
-# Mount'n'Pet Atlas
+![Mount'n'Pet Atlas — an emerald whelpling on a map and a saddled white saber cat beneath the aurora](docs/banner.png)
 
-A standalone English collection browser for Project Ebonhold on WoW 3.3.5a (interface 30300).
+<div align="center">
+
+**Project Ebonhold · World of Warcraft 3.3.5a · v1.1.1**
+
+**[Download MountnPetAtlas-1.1.1.zip](https://github.com/egerborn/MountnPetAtlas/releases/download/v1.1.1/MountnPetAtlas-1.1.1.zip)** · [Release notes](https://github.com/egerborn/MountnPetAtlas/releases/tag/v1.1.1) · [Report a problem](https://github.com/egerborn/MountnPetAtlas/issues/new)
+
+</div>
+
+**Mount'n'Pet Atlas** helps you find the next mount or companion to collect. Browse **263 mounts and 156 pets**, hide the ones you already know, and save a hunt list for each character. Start with the 305 entries linked to Ebonhold sources or explore standard Wrath leads and special rewards separately.
 
 ## Install
 
-Place the folder named `MountnPetAtlas` inside `Interface\AddOns`. If you used GitHub's Download ZIP, rename the extracted `MountnPetAtlas-main` folder. The file `MountnPetAtlas.toc` must sit directly inside `MountnPetAtlas`. Restart the client and enable the addon on the character screen.
+1. Close WoW and download **[MountnPetAtlas-1.1.1.zip](https://github.com/egerborn/MountnPetAtlas/releases/download/v1.1.1/MountnPetAtlas-1.1.1.zip)**.
+2. Extract the **MountnPetAtlas** folder into `Interface\AddOns`. Check that `Interface\AddOns\MountnPetAtlas\MountnPetAtlas.toc` exists.
+3. Start the game and click the raptor icon on the minimap or type `/mpa`. TomTom is optional.
 
 ## Find a farm
 
