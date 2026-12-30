@@ -91,6 +91,7 @@ SLASH_MOUNTNPETATLAS1 = "/mpa"
 SLASH_MOUNTNPETATLAS2 = "/mountnpetatlas"
 SlashCmdList.MOUNTNPETATLAS = function(msg)
     msg = (msg or ""):match("^%s*(.-)%s*$")
+    if A.lootCommand(msg:lower()) then return end
     if msg=="" and A.window and A.window:IsShown() then A.window:Hide() return end
     if not A.window then A.create() end
     A.scan()

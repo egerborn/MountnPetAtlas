@@ -16,6 +16,12 @@
 2. Extract the **MountnPetAtlas** folder into `Interface\AddOns`. Check that `Interface\AddOns\MountnPetAtlas\MountnPetAtlas.toc` exists.
 3. Start the game and click the raptor icon on the minimap or type `/mpa`. TomTom is optional.
 
+## Loot alerts (v1.1.2 on main, unreleased)
+
+A four-second popup shows the name and icon when you personally loot a catalogued mount or companion item. It works with the atlas closed. Items on your hunt list get a label. Your ownership status changes when you learn the spell.
+
+Use `/mpa test` to preview a popup or `/mpa alerts` to toggle alerts for this character. The popup follows the client's personal loot messages. It skips loot rolls, other players' drops and ordinary purchases.
+
 ## Find a farm
 
 Left-click the raptor button on the minimap or type `/mpa`. Drag the button around the rim to move it. Right-click it or use `/mpa here` to match your current zone or subzone against Ebonhold entries. Nearby uses text matching and does not calculate distances.
