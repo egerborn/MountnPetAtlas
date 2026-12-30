@@ -40,8 +40,8 @@ local notes={
 function A.create()
     local f=CreateFrame("Frame","MountnPetAtlasWindow",UIParent)
     A.window=f
-    f:SetSize(800,536)
-    f:SetScale(math.min(1,UIParent:GetWidth()/810,UIParent:GetHeight()/546))
+    f:SetSize(800,566)
+    f:SetScale(math.min(1,UIParent:GetWidth()/810,UIParent:GetHeight()/576))
     f:SetPoint("CENTER")
     f:SetFrameStrata("DIALOG")
     f:SetBackdrop({bgFile="Interface\\Buttons\\WHITE8X8",edgeFile="Interface\\Tooltips\\UI-Tooltip-Border",
@@ -58,7 +58,7 @@ function A.create()
     local close=CreateFrame("Button",nil,f,"UIPanelCloseButton")
     close:SetPoint("TOPRIGHT",-5,-5)
     label(f,20,16,315,"GameFontNormalLarge"):SetText(tint(gold,"Mount'n'Pet Atlas"))
-    local tally=label(f,341,20,405)
+    local tally=label(f,222,20,225)
     rect(f,16,46,768,1,.48,.38,.21)
     local box=CreateFrame("EditBox","MountnPetAtlasSearch",f,"InputBoxTemplate")
     box:SetSize(212,24)
@@ -85,19 +85,29 @@ function A.create()
     local function nextValue(t,s,v)
         for i,k in ipairs(t) do if k==v then return t[(i-1+s)%#t+1] end end
     end
+    local order=button(f,453,12,153,"",function()
+        A.db.order=nextValue({"Name","Missing first","Owned first"},1,A.db.order or "Name")
+        restart()
+    end)
+    local hide=button(f,609,12,142,"",function()
+        A.db.hideOwned=not A.db.hideOwned
+        if state=="Owned" or state=="Missing" then state="All" end
+        restart()
+    end)
     local tab=cycle(250,102,{"All","M","P"},function(t,s) kind=nextValue(t,s,kind) end)
     local status=cycle(355,102,{"All","Missing","Owned","Hunt list"},function(t,s)
         state=nextValue(t,s,state)
         if state=="Hunt list" or state=="Owned" then scope="All" end
+        if state=="Owned" then A.db.hideOwned=false end
     end)
     local source=cycle(460,124,{"Ebonhold","Wrath","Special","Journal","All"},function(t,s) scope=nextValue(t,s,scope) end)
     local here=button(f,587,57,99,"Nearby",function() near=not near restart() end)
     button(f,689,57,92,"Reset",function() A.open("reset") end)
     local progress=label(f,19,94,445,"GameFontHighlightSmall")
-    label(f,467,94,313,"GameFontHighlightSmall"):SetText(tint(dim,"Shift-click filters to cycle backwards"))
-    rect(f,459,112,1,402,.27,.28,.29)
+    label(f,467,94,313,"GameFontHighlightSmall"):SetText(tint(dim,"Click for TomTom   /   Shift-click to browse"))
+    rect(f,459,112,1,434,.27,.28,.29)
     local detail=CreateFrame("Frame",nil,f)
-    detail:SetSize(303,399)
+    detail:SetSize(303,432)
     detail:SetPoint("TOPLEFT",473,-115)
     local pic=rect(detail,0,1,44,44,1,1,1)
     local name=label(detail,55,1,243,"GameFontNormalLarge")
@@ -106,17 +116,20 @@ function A.create()
     local body=label(detail,0,129,300,"GameFontHighlight")
     local item=label(detail,0,277,300,"GameFontHighlightSmall")
     local proof=label(detail,0,328,300,"GameFontHighlightSmall")
-    local pin=button(detail,0,375,148,"",function()
+    local pin=button(detail,0,405,148,"",function()
         if selected then
             A.db.pins[selected]=not A.db.pins[selected] or nil
             A.refresh()
         end
     end)
-    button(detail,155,375,145,"Find nearby",function() A.open("here") end)
+    local coords=label(detail,0,366,302,"GameFontHighlightSmall")
+    local waypoint=button(detail,155,405,145,"Set waypoint",function() A.navigate(selected) end)
     local function show(r)
         if not r then detail:Hide() return end
         detail:Show()
         selected=r[1]
+        coords:SetText(tint(green,A.routeText(selected)))
+        if A.destination(selected) then waypoint:Enable() else waypoint:Disable() end
         pic:SetTexture(texture(r))
         name:SetText(tint(gold,r[3]))
         meta:SetText(tint(A.known[selected] and green or dim,A.known[selected] and "Owned" or "Missing")..
@@ -142,8 +155,13 @@ function A.create()
         b.zone:SetHeight(13)
         b.state=label(b,360,5,70,"GameFontHighlightSmall")
         b:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight")
-        b:SetScript("OnClick",function(self) selected=self.id A.refresh() end)
+        b:SetScript("OnClick",function(self)
+            selected=self.id
+            A.refresh()
+            if not IsShiftKeyDown() then A.navigate(selected) end
+        end)
     end
+    label(f,20,527,427,"GameFontHighlightSmall"):SetText(tint(dim,"Sort and Hide owned are saved per character."))
     local counter=label(f,193,493,103)
     local function turn(step)
         page=page+step
@@ -163,7 +181,9 @@ function A.create()
         if page>1 then prev:Enable() else prev:Disable() end
         if page<pages then after:Enable() else after:Disable() end
         counter:SetText(page.."  /  "..pages)
-        tally:SetText(tint(dim,"CHARACTER    ")..tint(green,A.tally.M.." mounts     "..A.tally.P.." pets"))
+        tally:SetText(tint(green,A.tally.M.." mounts     "..A.tally.P.." pets"))
+        order:SetText("Sort: "..(A.db.order or "Name"))
+        hide:SetText(A.db.hideOwned and "Hide owned: On" or "Hide owned: Off")
         tab:SetText(kind=="All" and "Both types" or kind=="M" and "Mounts" or "Pets")
         status:SetText(state=="All" and "All states" or state)
         source:SetText(scope=="All" and "All sources" or scope)
@@ -196,7 +216,8 @@ function A.create()
             local cmd=string.lower(msg)
             kind,state,scope,near="All","All","Ebonhold",cmd=="here"
             if cmd=="pins" then state,scope="Hunt list","All"
-            elseif cmd=="owned" then state,scope="Owned","All"
+            elseif cmd=="owned" then state,scope="Owned","All" A.db.hideOwned=false
+            elseif cmd=="reset" then A.db.hideOwned=false A.db.order="Name"
             elseif cmd=="missing" then state="Missing"
             elseif cmd~="reset" and not near then scope="All" box:SetText(msg) restart() return end
             box:SetText("")
