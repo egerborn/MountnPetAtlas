@@ -1,7 +1,7 @@
 ## Interface: 30300
 ## Title: Mount'n'Pet Atlas
 ## Notes: Browse Ebonhold mount and companion sources, track ownership and plan hunts. /mpa
-## Version: 1.1.2
+## Version: 1.2.0
 ## OptionalDeps: TomTom
 ## SavedVariablesPerCharacter: MountnPetAtlasDB
 Atlas.lua
@@ -9,5 +9,7 @@ Core.lua
 Loot.lua
 Routes.lua
 Navigation.lua
+TravelMaps.lua
+Travel.lua
 Window.lua
 Minimap.lua

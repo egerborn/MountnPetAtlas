@@ -2,9 +2,9 @@
 
 <div align="center">
 
-**Project Ebonhold · World of Warcraft 3.3.5a · v1.1.2**
+**Project Ebonhold · World of Warcraft 3.3.5a · v1.2.0**
 
-**[Download MountnPetAtlas-1.1.2.zip](https://github.com/egerborn/MountnPetAtlas/releases/download/v1.1.2/MountnPetAtlas-1.1.2.zip)** · [Release notes](https://github.com/egerborn/MountnPetAtlas/releases/tag/v1.1.2) · [Report a problem](https://github.com/egerborn/MountnPetAtlas/issues/new)
+**[Download MountnPetAtlas-1.2.0.zip](https://github.com/egerborn/MountnPetAtlas/releases/download/v1.2.0/MountnPetAtlas-1.2.0.zip)** · [Release notes](https://github.com/egerborn/MountnPetAtlas/releases/tag/v1.2.0) · [Report a problem](https://github.com/egerborn/MountnPetAtlas/issues/new)
 
 </div>
 
@@ -12,9 +12,17 @@
 
 ## Install
 
-1. Close WoW and download **[MountnPetAtlas-1.1.2.zip](https://github.com/egerborn/MountnPetAtlas/releases/download/v1.1.2/MountnPetAtlas-1.1.2.zip)**.
+1. Close WoW and download **[MountnPetAtlas-1.2.0.zip](https://github.com/egerborn/MountnPetAtlas/releases/download/v1.2.0/MountnPetAtlas-1.2.0.zip)**.
 2. Extract the **MountnPetAtlas** folder into `Interface\AddOns`. Check that `Interface\AddOns\MountnPetAtlas\MountnPetAtlas.toc` exists.
 3. Start the game and click the raptor icon on the minimap or type `/mpa`. TomTom is optional.
+
+## Waystone travel
+
+Select a mapped mount or pet to see the nearest Ebonhold waystone and the estimated distance from there to the farm. Click **Teleport** to travel. Browsing never moves your character.
+
+- A grey **Locked** button means the nearest waystone is undiscovered. Group-shared waystones work while your group grants access. Open the world map to refresh access if needed.
+- **Set waypoint** marks the farm in TomTom for the final leg. Teleport works independently of TomTom.
+- Distances are straight-line estimates within the same region. Terrain, elevation and instance access may affect your route. Ebonhold applies its normal travel restrictions.
 
 ## Loot alerts
 
@@ -57,4 +65,4 @@ Ownership uses exact spell IDs. An item in your bags, an account appearance or a
 
 The [Ebonhold database](https://www.project-ebonhold.com/support/database) snapshot dated 2026-12-02 supplied server item links, vendor listings, prices, loot and reward sources. [AzerothCore item data](https://github.com/azerothcore/azerothcore-wotlk/blob/master/data/sql/base/db_world/item_template.sql) and client spell records informed Wrath IDs and faction hints. Directions and suggested difficulties include standard Wrath guidance. Listed rates can be conditional on a specific chest, difficulty or encounter. Check the live realm for restrictions and changes.
 
-Atlas.lua holds the data in the field order described on its first line. No online requests or other addons are required. Hunt lists and minimap angles use per-character SavedVariables. Lua 5.1 simulation covered loading, filtering, learning, navigation and minimap clicks. Live-client rendering and server availability remain unverified.
+Atlas.lua holds the data in the field order described on its first line. Waystone travel uses Ebonhold’s built-in checkpoint service. TomTom is optional. Hunt lists and minimap angles use per-character SavedVariables. Lua 5.1 simulation covered loading, filtering, learning, navigation and minimap clicks. Waystone travel was tested in game at the Argent Tournament Grounds, Shadowfang Keep and Dalaran. Other destinations may vary by server configuration.
