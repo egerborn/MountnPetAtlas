@@ -2,9 +2,9 @@
 
 <div align="center">
 
-**Project Ebonhold · World of Warcraft 3.3.5a · v1.1.1**
+**Project Ebonhold · World of Warcraft 3.3.5a · v1.1.2**
 
-**[Download MountnPetAtlas-1.1.1.zip](https://github.com/egerborn/MountnPetAtlas/releases/download/v1.1.1/MountnPetAtlas-1.1.1.zip)** · [Release notes](https://github.com/egerborn/MountnPetAtlas/releases/tag/v1.1.1) · [Report a problem](https://github.com/egerborn/MountnPetAtlas/issues/new)
+**[Download MountnPetAtlas-1.1.2.zip](https://github.com/egerborn/MountnPetAtlas/releases/download/v1.1.2/MountnPetAtlas-1.1.2.zip)** · [Release notes](https://github.com/egerborn/MountnPetAtlas/releases/tag/v1.1.2) · [Report a problem](https://github.com/egerborn/MountnPetAtlas/issues/new)
 
 </div>
 
@@ -12,11 +12,11 @@
 
 ## Install
 
-1. Close WoW and download **[MountnPetAtlas-1.1.1.zip](https://github.com/egerborn/MountnPetAtlas/releases/download/v1.1.1/MountnPetAtlas-1.1.1.zip)**.
+1. Close WoW and download **[MountnPetAtlas-1.1.2.zip](https://github.com/egerborn/MountnPetAtlas/releases/download/v1.1.2/MountnPetAtlas-1.1.2.zip)**.
 2. Extract the **MountnPetAtlas** folder into `Interface\AddOns`. Check that `Interface\AddOns\MountnPetAtlas\MountnPetAtlas.toc` exists.
 3. Start the game and click the raptor icon on the minimap or type `/mpa`. TomTom is optional.
 
-## Loot alerts (v1.1.2 on main, unreleased)
+## Loot alerts
 
 A four-second popup shows the name and icon when you personally loot a catalogued mount or companion item. It works with the atlas closed. Items on your hunt list get a label. Your ownership status changes when you learn the spell.
 
@@ -31,7 +31,7 @@ Left-click the raptor button on the minimap or type `/mpa`. Drag the button arou
 - Select an entry to see its route and add it to your hunt list. Use `/mpa pins` to see saved targets, including completed ones.
 - Use `/mpa missing` for unlearned Ebonhold entries, `/mpa owned` for all learned entries or `/mpa reset` for the default view.
 
-## Waypoints and ownership in 1.1.1
+## Waypoints and ownership
 
 - Click a row to view its details. Browsing leaves your current destination alone. Click **Set waypoint** to send the selected destination to TomTom.
 - TomTom is optional. The atlas displays coordinates even with TomTom disabled. Use a Wrath version with GetCZ and AddZWaypoint. The arrow follows TomTom's own visibility settings.
