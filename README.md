@@ -15,9 +15,9 @@ Left-click the raptor button on the minimap or type `/mpa`. Drag the button arou
 - Select an entry to see its route and add it to your hunt list. Use `/mpa pins` to see saved targets, including completed ones.
 - Use `/mpa missing` for unlearned Ebonhold entries, `/mpa owned` for all learned entries or `/mpa reset` for the default view.
 
-## Waypoints and ownership in 1.1.0
+## Waypoints and ownership in 1.1.1
 
-- Click a row to select it and set a temporary TomTom waypoint. Shift-click to read the entry without replacing the atlas waypoint. Use **Set waypoint** to navigate to an already selected entry.
+- Click a row to view its details. Browsing leaves your current destination alone. Click **Set waypoint** to send the selected destination to TomTom.
 - TomTom is optional. The atlas displays coordinates even with TomTom disabled. Use a Wrath version with GetCZ and AddZWaypoint. The arrow follows TomTom's own visibility settings.
 - **Sort** cycles through name, missing first and owned first. Each group is alphabetical. **Hide owned** removes learned entries, including completed hunts. Both preferences are saved per character. Choosing Owned turns hiding off. Reset restores alphabetical order and shows all states.
 - 341 entries have a destination, including 303 of 305 Ebonhold listings. The Mechanical Squirrel and Lifelike Toad use world-drop schematics without a fixed farm. Entries with no destination leave the active waypoint alone.
