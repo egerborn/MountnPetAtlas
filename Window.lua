@@ -25,10 +25,12 @@ local function button(p,x,y,w,text,click)
     b:SetScript("OnClick",click)
     return b
 end
-local function texture(r)
-    local _,_,icon=GetSpellInfo(r[1])
-    local learned=A.known[r[1]]
-    return icon or (type(learned)=="string" and learned) or "Interface\\Icons\\INV_Misc_QuestionMark"
+-- Keep icons above the opaque row fills regardless of texture batching order.
+local function artwork(parent,x,y,size)
+    local icon=parent:CreateTexture(nil,"ARTWORK")
+    icon:SetPoint("TOPLEFT",x,-y)
+    icon:SetSize(size,size)
+    return icon
 end
 local notes={
     Ebonhold="Ebonhold database  /  Listed costs and rates may vary by mode or patch.",
@@ -109,7 +111,7 @@ function A.create()
     local detail=CreateFrame("Frame",nil,f)
     detail:SetSize(303,486)
     detail:SetPoint("TOPLEFT",473,-115)
-    local pic=rect(detail,0,1,44,44,1,1,1)
+    local pic=artwork(detail,0,1,44)
     local name=label(detail,55,1,243,"GameFontNormalLarge")
     local meta=label(detail,0,53,300)
     local dest=label(detail,0,80,300)
@@ -135,7 +137,7 @@ function A.create()
         teleport:SelectTarget(selected)
         coords:SetText(tint(green,A.routeText(selected)))
         if A.destination(selected) then waypoint:Enable() else waypoint:Disable() end
-        pic:SetTexture(texture(r))
+        pic:SetTexture(A.iconPath(r))
         name:SetText(tint(gold,r[3]))
         meta:SetText(tint(A.known[selected] and green or dim,A.known[selected] and "Owned" or "Missing")..
             "   /   "..r[4]..(r[9]~="" and "   /   "..r[9] or ""))
@@ -154,7 +156,7 @@ function A.create()
         b:SetSize(432,39)
         b:SetPoint("TOPLEFT",16,-112-40*(i-1))
         b.bg=rect(b,0,0,432,39,.09,.12,.15)
-        b.icon=rect(b,6,4,31,31,1,1,1)
+        b.icon=artwork(b,6,4,31)
         b.title=label(b,46,5,303)
         b.zone=label(b,46,22,374,"GameFontHighlightSmall")
         b.zone:SetHeight(13)
@@ -206,7 +208,7 @@ function A.create()
             if r then
                 b:Show()
                 b.id=r[1]
-                b.icon:SetTexture(texture(r))
+                b.icon:SetTexture(A.iconPath(r))
                 b.title:SetText(tint(white,(A.db.pins[b.id] and "* " or "")..r[3]))
                 b.zone:SetText(tint(dim,(r[2]=="M" and "Mount" or "Pet").."  /  "..r[4].."  /  "..r[5]))
                 b.state:SetText(A.known[b.id] and tint(green,"Owned") or tint(dim,"Missing"))

@@ -43,8 +43,8 @@ local function advance()
     local entry=table.remove(pending,1)
     if not entry then toast:Hide() return end
     local row=entry.row
-    local _,_,spellIcon=GetSpellInfo(row[1])
-    icon:SetTexture(GetItemIcon(entry.id) or spellIcon or "Interface\\Icons\\INV_Misc_QuestionMark")
+    local itemIcon=GetItemIcon(entry.id)
+    icon:SetTexture(type(itemIcon)=="string" and itemIcon~="" and itemIcon or A.iconPath(row))
     local text=row[2]=="M" and "Mount looted" or "Companion looted"
     if entry.preview then text="Preview  /  "..text
     elseif A.db.pins[row[1]] then text=text.."  /  Hunt list" end

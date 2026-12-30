@@ -6,6 +6,16 @@ local function index(row)
 end
 for _, row in ipairs(A.catalog) do index(row) end
 
+-- Use client texture names directly, even before the spell or item cache is warm.
+local function usable(path)
+    return type(path)=="string" and path~="" and path
+end
+function A.iconPath(row)
+    if usable(row[11]) then return "Interface\\Icons\\"..row[11] end
+    local _,_,spellIcon=GetSpellInfo(row[1])
+    return usable(A.known[row[1]]) or usable(spellIcon) or "Interface\\Icons\\INV_Misc_QuestionMark"
+end
+
 function A.scan()
     local known, extra, tally = {}, {}, {M=0, P=0}
     for kind, token in pairs({M="MOUNT", P="CRITTER"}) do
