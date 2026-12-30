@@ -104,7 +104,7 @@ function A.create()
     local here=button(f,587,57,99,"Nearby",function() near=not near restart() end)
     button(f,689,57,92,"Reset",function() A.open("reset") end)
     local progress=label(f,19,94,445,"GameFontHighlightSmall")
-    label(f,467,94,313,"GameFontHighlightSmall"):SetText(tint(dim,"Click for TomTom   /   Shift-click to browse"))
+    label(f,467,94,313,"GameFontHighlightSmall"):SetText(tint(dim,"Select an entry, then click Set waypoint"))
     rect(f,459,112,1,434,.27,.28,.29)
     local detail=CreateFrame("Frame",nil,f)
     detail:SetSize(303,432)
@@ -158,7 +158,6 @@ function A.create()
         b:SetScript("OnClick",function(self)
             selected=self.id
             A.refresh()
-            if not IsShiftKeyDown() then A.navigate(selected) end
         end)
     end
     label(f,20,527,427,"GameFontHighlightSmall"):SetText(tint(dim,"Sort and Hide owned are saved per character."))
