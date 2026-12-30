@@ -44,12 +44,17 @@ function A.filter(kind, status, evidence, query, nearby)
         total = total+1
         if has then owned = owned+1 end
         if status=="Missing" and has or status=="Owned" and not has then return end
+        if A.db.hideOwned and has and status~="Owned" then return end
         if status=="Hunt list" and not A.db.pins[r[1]] then return end
         list[#list+1] = r
     end
     for _,r in ipairs(A.catalog) do matches(r) end
     for _,r in ipairs(A.extra) do matches(r) end
     table.sort(list,function(a,b)
+        if A.db.order=="Missing first" or A.db.order=="Owned first" then
+            local x,y=not not A.known[a[1]],not not A.known[b[1]]
+            if x~=y then return x==(A.db.order=="Owned first") end
+        end
         if a[3] == b[3] then return a[1] < b[1] end
         return a[3] < b[3]
     end)
